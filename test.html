@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Kartu: HTML • CSS • JavaScript • PHP</title>
+  <style>
+    :root{
+      --bg:#f6f7fb;
+      --card-bg:#ffffff;
+      --card-border:#e5e7eb;
+      --text:#0b1220;
+      --muted:#6b7280;
+      --brand:#0f9d58;      /* hijau ala GfG */
+      --brand-dark:#0b7c46;
+    }
+
+    *{box-sizing:border-box}
+    html,body{margin:0}
+    body{
+      font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Helvetica,Arial,sans-serif;
+      color:var(--text);
+      background:var(--bg);
+      padding:32px 20px 48px;
+      display:flex; justify-content:center;
+    }
+
+    .wrap{width:min(1100px,100%)}
+
+    .title{
+      margin:0 0 6px; text-align:center;
+      font-weight:800; letter-spacing:.2px;
+    }
+    .subtitle{
+      margin:0 0 28px; text-align:center;
+      color:var(--muted);
+    }
+
+    .grid{
+      display:grid; gap:20px;
+      grid-template-columns:repeat(4,1fr);
+    }
+    @media (max-width:1024px){ .grid{grid-template-columns:repeat(2,1fr)} }
+    @media (max-width:600px){ .grid{grid-template-columns:1fr} }
+
+    .card{
+      background:var(--card-bg);
+      border:1px solid var(--card-border);
+      border-radius:14px;
+      box-shadow:0 6px 18px rgba(0,0,0,.06);
+      overflow:hidden;   /* biar header hijau menempel rapi */
+      transition:transform .18s ease, box-shadow .18s ease;
+    }
+
+    .card__heading{
+      background:linear-gradient(0deg,var(--brand),var(--brand-dark));
+      color:#fff; font-weight:700;
+      padding:12px 14px;
+      display:flex; align-items:center; gap:10px;
+      letter-spacing:.3px;
+    }
+    .dot{
+      width:10px; height:10px; border-radius:50%;
+      background:#fff; opacity:.9;
+      box-shadow:0 0 0 3px rgba(255,255,255,.25);
+      flex:0 0 10px;
+    }
+
+    /* area isi dikosongkan, tetap rapi */
+    .content{
+      min-height:110px;
+      background:#fff;
+      border:1px dashed #d1d5db;
+      border-radius:10px;
+      margin:14px;           /* beri jarak dari tepi card */
+    }
+
+    .hint{
+      color:var(--muted);
+      font-size:.85rem;
+      padding:0 14px 14px;
+      margin-top:-6px;
+      user-select:none;
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <h1 class="title">GeekforGeeks</h1>
+    <p class="subtitle">A Computer Science Portal for Geeks.</p>
+
+    <section class="grid">
+      <article class="card">
+        <div class="card__heading"><span class="dot"></span>HTML</div>
+        <div class="content">HTML Tutorial</div>
+
+      </article>
+
+      <article class="card">
+        <div class="card__heading"><span class="dot"></span>CSS</div>
+        <div class="content">CSS Tutorial</div>
+
+      </article>
+
+      <article class="card">
+        <div class="card__heading"><span class="dot"></span>JavaScript</div>
+        <div class="content">Javascript Tutorial</div>
+
+      </article>
+
+      <article class="card">
+        <div class="card__heading"><span class="dot"></span>PHP</div>
+        <div class="content">PHP Tutorial</div>
+
+      </article>
+    </section>
+  </main>
+</body>
+</html>
